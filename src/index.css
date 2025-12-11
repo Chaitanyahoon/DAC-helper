@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  body {
+    @apply font-sans antialiased;
+    background: linear-gradient(135deg, #faf8ff 0%, #fff8f0 50%, #f0f8ff 100%);
+    min-height: 100vh;
+  }
+
+  .dark body {
+    background: linear-gradient(135deg, #1a1625 0%, #1e1a24 50%, #161a1e 100%);
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white/80 backdrop-blur-sm rounded-3xl p-6 shadow-soft border border-white/50;
+  }
+
+  .dark .card {
+    @apply bg-slate-800/80 border-slate-700/50;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-lavender-500 to-lavender-600 text-white rounded-2xl font-medium 
+           shadow-pastel hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] 
+           transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-white/80 text-slate-700 rounded-2xl font-medium border border-slate-200/50
+           hover:bg-white hover:shadow-soft transition-all duration-200;
+  }
+
+  .dark .btn-secondary {
+    @apply bg-slate-700/80 text-slate-200 border-slate-600/50 hover:bg-slate-700;
+  }
+
+  .badge-easy {
+    @apply px-3 py-1 bg-pastel-mint/30 text-green-700 rounded-full text-sm font-medium;
+  }
+
+  .badge-medium {
+    @apply px-3 py-1 bg-pastel-peach/30 text-orange-700 rounded-full text-sm font-medium;
+  }
+
+  .badge-hard {
+    @apply px-3 py-1 bg-pastel-pink/30 text-red-700 rounded-full text-sm font-medium;
+  }
+
+  .tag-chip {
+    @apply px-3 py-1 bg-pastel-lavender/40 text-lavender-700 rounded-full text-sm font-medium
+           hover:bg-pastel-lavender/60 transition-colors cursor-pointer;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white/60 border border-slate-200/50 rounded-2xl 
+           focus:outline-none focus:ring-2 focus:ring-lavender-400/50 focus:border-lavender-400
+           transition-all duration-200 placeholder:text-slate-400;
+  }
+
+  .dark .input-field {
+    @apply bg-slate-700/60 border-slate-600/50 text-white placeholder:text-slate-400;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 font-medium
+           hover:bg-white/60 hover:text-lavender-600 transition-all duration-200;
+  }
+
+  .sidebar-link.active {
+    @apply bg-white/80 text-lavender-600 shadow-soft;
+  }
+
+  .dark .sidebar-link {
+    @apply text-slate-300 hover:bg-slate-700/60 hover:text-lavender-400;
+  }
+
+  .dark .sidebar-link.active {
+    @apply bg-slate-700/80 text-lavender-400;
+  }
+
+  /* Flashcard flip effect */
+  .flashcard-container {
+    perspective: 1000px;
+  }
+
+  .flashcard {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+  }
+
+  .flashcard.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .flashcard-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 1.5rem;
+  }
+
+  .flashcard-back {
+    transform: rotateY(180deg);
+  }
+
+  /* Code block styling */
+  .code-block {
+    @apply bg-slate-900 rounded-2xl p-4 overflow-x-auto;
+  }
+
+  .code-block code {
+    @apply text-sm font-mono text-slate-100;
+  }
+
+  /* Chart styling */
+  .chart-container {
+    @apply bg-white/60 rounded-3xl p-4;
+  }
+
+  .dark .chart-container {
+    @apply bg-slate-800/60;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300/50 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400/50;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-lavender-500 to-lavender-700;
+  }
+
+  .glass {
+    @apply bg-white/40 backdrop-blur-md border border-white/30;
+  }
+
+  .dark .glass {
+    @apply bg-slate-800/40 border-slate-700/30;
+  }
+}
